@@ -1,0 +1,23 @@
+{
+  "name": "smart-campus-backend",
+  "version": "1.0.0",
+  "description": "Smart Campus Service Request System - Microservices Root",
+  "scripts": {
+    "install:all": "npm install; cd api-gateway; npm install; cd ../ticket-service; npm install; cd ../user-service; npm install; cd ../staff-service; npm install; cd ../notification-service; npm install",
+    "start:all": "concurrently \"npm run start --prefix api-gateway\" \"npm run start --prefix ticket-service\" \"npm run start --prefix user-service\" \"npm run start --prefix staff-service\" \"npm run start --prefix notification-service\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.27",
+    "axios": "^1.13.6",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.7.0",
+    "postcss": "^8.5.8",
+    "react-router-dom": "^7.13.2",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2"
+  }
+}
