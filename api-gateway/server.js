@@ -22,21 +22,33 @@ const NOTIFICATION_SERVICE_URL = process.env.NOTIFICATION_SERVICE_URL || 'http:/
 app.use('/api/tickets', createProxyMiddleware({
   target: TICKET_SERVICE_URL,
   changeOrigin: true,
+  pathRewrite: {
+    '^/api/tickets': '/',
+  },
 }));
 
 app.use('/api/users', createProxyMiddleware({
   target: USER_SERVICE_URL,
   changeOrigin: true,
+  pathRewrite: {
+    '^/api/users': '/',
+  },
 }));
 
 app.use('/api/staff', createProxyMiddleware({
   target: STAFF_SERVICE_URL,
   changeOrigin: true,
+  pathRewrite: {
+    '^/api/staff': '/',
+  },
 }));
 
 app.use('/api/notifications', createProxyMiddleware({
   target: NOTIFICATION_SERVICE_URL,
   changeOrigin: true,
+  pathRewrite: {
+    '^/api/notifications': '/',
+  },
 }));
 
 // Home route
